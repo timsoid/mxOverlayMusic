@@ -303,11 +303,13 @@ class MusicService : NotificationListenerService() {
         val txtArtistSize = controlView?.findViewById<TextView>(R.id.txtArtistSize)
         val txtCoverSize = controlView?.findViewById<TextView>(R.id.txtCoverSize)
         val txtButtonSize = controlView?.findViewById<TextView>(R.id.txtButtonSize)
+        val txtOpacity = controlView?.findViewById<TextView>(R.id.txtOpacity)
 
         val seekTitleSize = controlView?.findViewById<SeekBar>(R.id.seekTitleSize)
         val seekArtistSize = controlView?.findViewById<SeekBar>(R.id.seekArtistSize)
         val seekCoverSize = controlView?.findViewById<SeekBar>(R.id.seekCoverSize)
         val seekButtonSize = controlView?.findViewById<SeekBar>(R.id.seekButtonSize)
+        val seekOpacity = controlView?.findViewById<SeekBar>(R.id.seekOpacity)
 
         val layoutCoverText = controlView?.findViewById<View>(R.id.layoutCoverText)
         val layoutButtonText = controlView?.findViewById<View>(R.id.layoutButtonText)
@@ -317,6 +319,7 @@ class MusicService : NotificationListenerService() {
         var artistSize = prefs.getFloat("artistSize_$currentStyleId", 14f)
         var coverSize = prefs.getInt("coverSize_$currentStyleId", 50)
         var buttonSize = prefs.getInt("buttonSize_$currentStyleId", 48)
+        var opacity = prefs.getInt("opacity_$currentStyleId", 100)
 
         when (currentStyleId) {
             0 -> {
@@ -343,18 +346,21 @@ class MusicService : NotificationListenerService() {
         seekArtistSize?.progress = artistSize.toInt() - 10
         seekCoverSize?.progress = coverSize - 30
         seekButtonSize?.progress = buttonSize - 20
+        seekOpacity?.progress = opacity
 
         fun updateUI() {
             txtTitleSize?.text = titleSize.toInt().toString()
             txtArtistSize?.text = artistSize.toInt().toString()
             txtCoverSize?.text = coverSize.toString()
             txtButtonSize?.text = buttonSize.toString()
+            txtOpacity?.text = opacity.toString()
 
             // Сохраняем размеры с привязкой к стилю
             editor.putFloat("titleSize_$currentStyleId", titleSize)
             editor.putFloat("artistSize_$currentStyleId", artistSize)
             editor.putInt("coverSize_$currentStyleId", coverSize)
             editor.putInt("buttonSize_$currentStyleId", buttonSize)
+            editor.putInt("opacity_$currentStyleId", opacity)
             editor.apply()
 
             applySizesToOverlay()
@@ -369,6 +375,7 @@ class MusicService : NotificationListenerService() {
                     R.id.seekArtistSize -> artistSize = (progress + 10).toFloat()
                     R.id.seekCoverSize -> coverSize = progress + 30
                     R.id.seekButtonSize -> buttonSize = progress + 20
+                    R.id.seekOpacity -> opacity = progress
                 }
                 updateUI()
             }
@@ -380,10 +387,11 @@ class MusicService : NotificationListenerService() {
         seekArtistSize?.setOnSeekBarChangeListener(seekBarListener)
         seekCoverSize?.setOnSeekBarChangeListener(seekBarListener)
         seekButtonSize?.setOnSeekBarChangeListener(seekBarListener)
+        seekOpacity?.setOnSeekBarChangeListener(seekBarListener)
 
         controlView?.findViewById<Button>(R.id.btnResetPos)?.setOnClickListener {
             performReset()
-            titleSize = 18f; artistSize = 14f; coverSize = 50; buttonSize = 48
+            titleSize = 18f; artistSize = 14f; coverSize = 50; buttonSize = 48; opacity = 100
             updateUI()
             Toast.makeText(this, "Сброшено для этого стиля!", Toast.LENGTH_SHORT).show()
         }
@@ -449,6 +457,11 @@ class MusicService : NotificationListenerService() {
         val titleView = overlayView?.findViewById<TextView>(R.id.songTitle)
         val artistView = overlayView?.findViewById<TextView>(R.id.artistName)
         val coverCard = overlayView?.findViewById<View>(R.id.coverCard)
+        val cardContainer = overlayView?.findViewById<View>(R.id.cardContainer)
+
+        // Прозрачность всего виджета (карточки)
+        val opacity = prefs.getInt("opacity_$currentStyleId", 100)
+        cardContainer?.alpha = opacity / 100f
 
         // Загружаем размеры для текущего стиля
         titleView?.textSize = prefs.getFloat("titleSize_$currentStyleId", 18f)
