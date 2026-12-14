@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#000000">
+
+        <ImageView
+            android:id="@+id/albumArt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:alpha="0.8"
+            android:src="@android:drawable/ic_menu_gallery"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="top"
+            android:background="#99000000"
+            android:layout_marginTop="0dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="4dp"
+            android:paddingHorizontal="8dp">
+
+            <TextView
+                android:id="@+id/songTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Название трека"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp"
+                android:shadowColor="#000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="10"/>
+
+            <TextView
+                android:id="@+id/artistName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Исполнитель"
+                android:textColor="#DDDDDD"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:includeFontPadding="false"
+                android:shadowColor="#000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="10"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/fontControls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="center_vertical|start"
+        android:background="#AA000000"
+        android:padding="8dp"
+        android:elevation="20dp"
+        android:visibility="gone">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Песня" android:textColor="#FFF" android:textSize="12sp" android:gravity="center"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/btnTitleMinus" android:layout_width="48dp" android:layout_height="48dp" android:text="-" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:background="#555555" android:gravity="center" android:layout_margin="4dp" android:clickable="true" android:focusable="true"/>
+            <TextView android:id="@+id/btnTitlePlus" android:layout_width="48dp" android:layout_height="48dp" android:text="+" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:background="#555555" android:gravity="center" android:layout_margin="4dp" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Артист" android:textColor="#FFF" android:textSize="12sp" android:gravity="center" android:layout_marginTop="8dp"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/btnArtistMinus" android:layout_width="48dp" android:layout_height="48dp" android:text="-" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:background="#555555" android:gravity="center" android:layout_margin="4dp" android:clickable="true" android:focusable="true"/>
+            <TextView android:id="@+id/btnArtistPlus" android:layout_width="48dp" android:layout_height="48dp" android:text="+" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:background="#555555" android:gravity="center" android:layout_margin="4dp" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/btnCloseEdit"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:background="#EEFF0000"
+        android:padding="12dp"
+        android:elevation="20dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:visibility="gone"/>
+
+    <ImageView
+        android:id="@+id/btnResize"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_menu_crop"
+        android:background="#99000000"
+        android:padding="8dp"
+        android:elevation="20dp"
+        android:layout_gravity="bottom|end"
+        android:visibility="gone"/>
+</FrameLayout>

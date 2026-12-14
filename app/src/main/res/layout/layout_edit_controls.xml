@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:baselineAligned="false"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="bottom"> <!-- Прижимает настройки к низу экрана -->
+
+    <!-- Левая часть: Сами настройки (Вес 1) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_margin="12dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#E61C1C1E"
+        app:cardElevation="30dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp"
+            android:paddingHorizontal="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Настройки виджета"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="24dp" />
+
+            <!-- ===================================== -->
+            <!-- Блок Текст трека -->
+            <!-- ===================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Трек" android:textColor="#A0A0A5" android:textSize="20sp"/>
+                <TextView android:id="@+id/txtTitleSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seekTitleSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="190"
+                android:progressTint="#03DAC5"
+                android:progressBackgroundTint="#3303DAC5"
+                android:minHeight="12dp"
+                android:maxHeight="12dp"
+                android:splitTrack="false"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp">
+                <aapt:attr name="android:thumb">
+                    <shape android:shape="oval">
+                        <solid android:color="#03DAC5" />
+                        <size android:width="32dp" android:height="32dp" />
+                    </shape>
+                </aapt:attr>
+            </SeekBar>
+
+            <!-- ===================================== -->
+            <!-- Блок Исполнитель -->
+            <!-- ===================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Исполнитель" android:textColor="#A0A0A5" android:textSize="20sp"/>
+                <TextView android:id="@+id/txtArtistSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seekArtistSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="190"
+                android:progressTint="#03DAC5"
+                android:progressBackgroundTint="#3303DAC5"
+                android:minHeight="12dp"
+                android:maxHeight="12dp"
+                android:splitTrack="false"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp">
+                <aapt:attr name="android:thumb">
+                    <shape android:shape="oval">
+                        <solid android:color="#03DAC5" />
+                        <size android:width="32dp" android:height="32dp" />
+                    </shape>
+                </aapt:attr>
+            </SeekBar>
+
+            <!-- ===================================== -->
+            <!-- Блок Обложка -->
+            <!-- ===================================== -->
+            <LinearLayout android:id="@+id/layoutCoverText" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Обложка" android:textColor="#A0A0A5" android:textSize="20sp"/>
+                <TextView android:id="@+id/txtCoverSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seekCoverSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="270"
+                android:progressTint="#BB86FC"
+                android:progressBackgroundTint="#33BB86FC"
+                android:minHeight="12dp"
+                android:maxHeight="12dp"
+                android:splitTrack="false"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp">
+                <aapt:attr name="android:thumb">
+                    <shape android:shape="oval">
+                        <solid android:color="#BB86FC" />
+                        <size android:width="32dp" android:height="32dp" />
+                    </shape>
+                </aapt:attr>
+            </SeekBar>
+
+            <!-- ===================================== -->
+            <!-- Блок Кнопки -->
+            <!-- ===================================== -->
+            <LinearLayout android:id="@+id/layoutButtonText" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Кнопки" android:textColor="#A0A0A5" android:textSize="20sp"/>
+                <TextView android:id="@+id/txtButtonSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="48" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seekButtonSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="130"
+                android:progressTint="#BB86FC"
+                android:progressBackgroundTint="#33BB86FC"
+                android:minHeight="12dp"
+                android:maxHeight="12dp"
+                android:splitTrack="false"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp">
+                <aapt:attr name="android:thumb">
+                    <shape android:shape="oval">
+                        <solid android:color="#BB86FC" />
+                        <size android:width="32dp" android:height="32dp" />
+                    </shape>
+                </aapt:attr>
+            </SeekBar>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnResetPos" android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp" android:text="Сброс" android:textColor="#FF5252" android:textSize="25sp" android:backgroundTint="#2C2C2E" android:layout_marginEnd="12dp" app:cornerRadius="12dp"/>
+                <Button android:id="@+id/btnSaveExit" android:layout_width="0dp" android:layout_weight="1.5" android:layout_height="60dp" android:text="Готово" android:textColor="#000000" android:textSize="25sp" android:textStyle="bold" android:backgroundTint="#03DAC5" app:cornerRadius="12dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Правая часть: Распорка (Вес 2) -->
+    <View
+        android:id="@+id/landscapeSpacerControls"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:visibility="gone" />
+
+</LinearLayout>
